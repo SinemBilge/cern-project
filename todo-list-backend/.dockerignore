@@ -1,0 +1,9 @@
+todo-list-backend/build/
+todo-list-frontend/
+.gradle/
+*.iml
+.idea/
+target/
+.DS_Store
+*.log
+node_modules/

@@ -1,59 +1,113 @@
-# Todo List Exercise
+# Todo List Application
 
-This is a small gradle based multi-project to test your familiarity with Angular frontend in general and Spring boot backend.
-The project consists of 2 modules `todo-list-frontend` and `todo-list-backend`.
+A full-stack todo application built with Angular frontend and Spring Boot backend, containerized with Docker.
 
-## todo-list-frontend
+## 🚀 Quick Start
 
-This module was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.2.
+### Prerequisites
+- Docker and Docker Compose installed on your system
 
-## Development server
+### Run the Application
+```bash
+# Start all services
+docker-compose up -d
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files
-and all `/api` request will be automatically redirected on the backend server with the help of `proxy.config.json`.
+# Or with build
+docker-compose up --build -d
 
-## Code scaffolding
+# Using the convenience script
+./start.sh
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Stop the Application
+```bash
+docker-compose down
+```
 
-## Build
+## 📊 Services
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+| Service | URL | Description |
+|---------|-----|-------------|
+| **Frontend** | http://localhost:3000 | Angular application with Nginx |
+| **Backend** | http://localhost:8099 | Spring Boot REST API |
+| **API Endpoints** | http://localhost:8099/api/todos | Todo CRUD operations |
+| **Health Check** | http://localhost:8099/api/actuator/health | Application health status |
+| **H2 Console** | http://localhost:8099/api/h2-console | Database console |
 
-## Further help
+## 🛠 Technology Stack
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### Frontend
+- **Angular 12** - Modern web framework
+- **Nginx** - Web server for serving static files
+- **Docker** - Containerization
 
-## todo-list-backend
+### Backend
+- **Spring Boot 2.3** - Java web framework
+- **Spring Data JPA** - Data persistence
+- **H2 Database** - In-memory database
+- **Spring Boot Actuator** - Application monitoring
+- **Docker** - Containerization
 
-This module was generated with [Spring boot](https://spring.io/projects/spring-boot) version 2.3.0.RELEASE.
+## 📁 Project Structure
 
-## Development server
+```
+todo-list/
+├── docker-compose.yml              # Docker orchestration
+├── start.sh                       # Convenience startup script
+├── todo-list-frontend/            # Angular application
+│   ├── Dockerfile                 # Frontend container
+│   ├── nginx.conf                 # Nginx configuration
+│   └── src/                       # Angular source code
+└── todo-list-backend/             # Spring Boot application
+    ├── Dockerfile                 # Backend container
+    ├── build.gradle               # Gradle build configuration
+    └── src/                       # Java source code
+```
 
-Run `TodoApplication.java` for the backend server. All endpoints will be served under `http://localhost:8099/api`
+## 🔧 Development
 
-**Please note that until you reach last part of the exercise and implement the backend you will be receiving an exception like:**
+### Local Development
+For local development without Docker:
 
-`org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "INSERT INTO todo (id, task, priority) VALUES (1, 'Implement loading - frontend only', 1)" via JDBC Statement`
+#### Backend
+```bash
+cd todo-list-backend
+./gradlew bootRun
+```
+Access at: http://localhost:8099
 
-# Exercise
-Please implement the following as separate commits:
+#### Frontend
+```bash
+cd todo-list-frontend
+npm install
+ng serve
+```
+Access at: http://localhost:4200
 
-### Show the loading bar only while data as loading
-Currently, TODOs are fetched through a mock service (todo.service.ts) with an artificial delay of 2s.
-Hide the loading bar when data has finished loading.
+### API Testing
+```bash
+# Get all todos
+curl http://localhost:8099/api/todos
 
-### Implement search
-Wire up the existing search field, so the TODO list is filtered when the input changes.
+# Health check
+curl http://localhost:8099/api/actuator/health
+```
 
-### Implement delete on click
-Using the existing method `remove` on todo.service.ts, remove a TODO when it's clicked.
-Note that the `remove` method is intentionally made, so it randomly sometimes fails. This error should be handled as you see fit.
+## 🔍 Features
 
-### Replace the mock service by backend API calls
+- ✅ Full CRUD operations for todos
+- ✅ RESTful API design
+- ✅ Containerized deployment
+- ✅ Health monitoring
+- ✅ In-memory database with sample data
+- ✅ CORS configuration
+- ✅ Production-ready builds
 
-#### todo-list-backend
-Provide the API call endpoints with the help of Spring (entity, repository, controller etc.) that will be used in from the front-end.
+## 🐳 Docker Configuration
 
-#### todo-list-frontend
-Using the backend API, replace the method definitions at todo.service.ts with actual API calls
+The application uses multi-stage Docker builds for optimized production images:
+
+- **Frontend**: Node.js build stage + Nginx runtime
+- **Backend**: OpenJDK build stage + JRE runtime
+- **Networking**: Internal Docker network for service communication
+- **Data**: H2 in-memory database (no external dependencies)
